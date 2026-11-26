@@ -9,6 +9,7 @@ Welcome to the VoxCity tutorials! These notebooks will guide you through generat
 | [demo_quickstart](demo_quickstart.ipynb) · [Colab](https://colab.research.google.com/github/kunifujiwara/VoxCity/blob/main/docs/examples/demo_quickstart.ipynb) | **Start here!** Quick 5-minute introduction with automatic data source selection | ⭐ Beginner |
 | [demo_basic](demo_basic.ipynb) · [Colab](https://colab.research.google.com/github/kunifujiwara/VoxCity/blob/main/docs/examples/demo_basic.ipynb) | Complete guide to all features, data sources, and options | ⭐⭐ Intermediate |
 | [demo_data_sources](demo_data_sources.ipynb) · [Colab](https://colab.research.google.com/github/kunifujiwara/VoxCity/blob/main/docs/examples/demo_data_sources.ipynb) | Comprehensive overview of all available data sources | ⭐⭐ Intermediate |
+| [demo_gsi3d](demo_gsi3d.ipynb) · [Colab](https://colab.research.google.com/github/kunifujiwara/VoxCity/blob/main/docs/examples/demo_gsi3d.ipynb) | Japan: building heights from the GSI 3D Basic Map (3次元電子国土基本図), using GSI's free sample sheet | ⭐⭐ Intermediate |
 
 ## 🔬 Urban Simulations
 
@@ -63,6 +64,7 @@ Some tutorials use sources served through **Google Earth Engine** (Dynamic World
 demo_quickstart
 demo_basic
 demo_data_sources
+demo_gsi3d
 demo_view
 demo_solar
 demo_landmark
