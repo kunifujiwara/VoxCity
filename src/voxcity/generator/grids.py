@@ -190,6 +190,19 @@ def get_land_cover_grid(rectangle_vertices, meshsize, source, output_dir, print_
     return land_cover_grid_int
 
 
+def _load_gsi3d_buildings(rectangle_vertices, kwargs):
+    """Load GSI 3D Basic Map buildings from the user-supplied ``gsi3d_path``."""
+    path = kwargs.get("gsi3d_path")
+    if not path:
+        raise ValueError(
+            "GSI 3D Basic Map is read from files you obtained from GSI (it cannot be "
+            "downloaded automatically). Pass gsi3d_path=<folder, zip or BldA3d file>."
+        )
+    from ..downloader.gsi3d import load_gdf_from_gsi3d
+
+    return load_gdf_from_gsi3d(path, rectangle_vertices, height_stat=kwargs.get("gsi3d_height_stat", "max"))
+
+
 def get_building_height_grid(rectangle_vertices, meshsize, source, output_dir, building_gdf=None, **kwargs):
     from ..downloader.gee import (
         initialize_earth_engine,
@@ -239,6 +252,8 @@ def get_building_height_grid(rectangle_vertices, meshsize, source, output_dir, b
             clip_gba = kwargs.get("gba_clip", False)
             gba_download_dir = kwargs.get("gba_download_dir")
             gdf = load_gdf_from_gba(rectangle_vertices, download_dir=gba_download_dir, clip_to_rectangle=clip_gba, **_cache_kwargs)
+        elif source == "GSI 3D Basic Map":
+            gdf = _load_gsi3d_buildings(rectangle_vertices, kwargs)
         elif source == "Local file":
             _, extension = os.path.splitext(kwargs["building_path"])
             if extension == ".gpkg":
@@ -305,6 +320,8 @@ def get_building_height_grid(rectangle_vertices, meshsize, source, output_dir, b
                 clip_gba = kwargs.get("gba_clip", False)
                 gba_download_dir = kwargs.get("gba_download_dir")
                 gdf_comp = load_gdf_from_gba(rectangle_vertices, download_dir=gba_download_dir, clip_to_rectangle=clip_gba, **_cache_kwargs)
+            elif building_complementary_source == "GSI 3D Basic Map":
+                gdf_comp = _load_gsi3d_buildings(rectangle_vertices, kwargs)
             elif building_complementary_source == "Local file":
                 _, extension = os.path.splitext(kwargs["building_complementary_path"])
                 if extension == ".gpkg":

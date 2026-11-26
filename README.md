@@ -192,7 +192,7 @@ Every notebook opens straight from this repository in Colab. None needs an accou
 - **Integrated voxel model:** buildings, tree canopy, land cover, and terrain fused into one semantic 3D grid with a documented [coordinate system](#coordinate-system).
 
 - **Data sources, chosen for you:** `get_voxcity` picks sources by location, or you choose them.
-  - Buildings: OpenStreetMap, Overture, Microsoft Building Footprints, Global Building Atlas, EUBUCCO, Open Buildings 2.5D, England / Netherlands DSM − DTM, or your own file
+  - Buildings: OpenStreetMap, Overture, Microsoft Building Footprints, Global Building Atlas, EUBUCCO, Open Buildings 2.5D, England / Netherlands DSM − DTM, GSI 3D Basic Map (Japan, from purchased files), or your own file
   - Land cover: OpenStreetMap, ESA WorldCover, OpenEarthMap Japan, UrbanWatch, ESRI 10m, Dynamic World
   - Canopy height: Meta/WRI 1 m canopy height v2 (default) and v1, ETH Sentinel-2 10 m
   - Terrain: FABDEM, Copernicus DEM, USGS 3DEP (10 m and 1 m), GSI DEM Japan, DeltaDTM, and national 0.5–5 m DEMs for England, France, the Netherlands, and Australia
@@ -767,6 +767,7 @@ VoxCity integrates many open datasets. The **Name** column is the string to pass
 | [Open Buildings 2.5D Temporal Dataset](https://sites.research.google/gr/open-buildings/temporal/) | `Open Building 2.5D Temporal` | Africa, Latin America, and South and Southeast Asia | Earth Engine | Prediction from satellite imagery / 2016-2023 |
 | [England 1m DSM − DTM](https://developers.google.com/earth-engine/datasets/catalog/UK_EA_ENGLAND_1M_TERRAIN_2022) | `England 1m DSM - DTM` | England | Earth Engine | Building heights from aerial LiDAR surface minus terrain |
 | [Netherlands AHN4 DSM − DTM](https://developers.google.com/earth-engine/datasets/catalog/AHN_AHN4) | `Netherlands 0.5m DSM - DTM` | Netherlands | Earth Engine | Building heights from aerial LiDAR surface minus terrain |
+| [GSI 3D Basic Map](https://www.gsi.go.jp/kibanjoho/mapinfo3D.html) (3次元電子国土基本図) | `GSI 3D Basic Map` | Japan (nationwide by FY2028) | Purchased files | Footprints with roof and ground elevations from point clouds. Read from sheets you bought from the Japan Map Center, given as `gsi3d_path` (folder, zip, GML or SHP). `gsi3d_height_stat` picks the roof elevation: `max` (default), `upper_quartile`, `median`, `lower_quartile`, `absolute_max` |
 
 Your own buildings: `Local file` (a GeoPackage given as `building_path`), a GeoDataFrame via `building_gdf`, CityGML via `get_voxcity_CityGML`, or Rhino OBJ via `add_buildings_from_obj`.
 

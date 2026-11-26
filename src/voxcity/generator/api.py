@@ -50,6 +50,7 @@ _SOURCE_URLS = {
     'Global Building Atlas': 'https://gee-community-catalog.org/projects/gba/',
     'England 1m DSM - DTM': 'https://developers.google.com/earth-engine/datasets/catalog/UK_EA_ENGLAND_1M_TERRAIN_2022',
     'Netherlands 0.5m DSM - DTM': 'https://developers.google.com/earth-engine/datasets/catalog/AHN_AHN4',
+    'GSI 3D Basic Map': 'https://www.gsi.go.jp/kibanjoho/mapinfo3D.html',
     # Land cover
     'OpenEarthMapJapan': 'https://www.open-earth-map.org/demo/Japan/leaflet.html',
     'Urbanwatch': 'https://gee-community-catalog.org/projects/urban-watch/',
@@ -185,6 +186,7 @@ _BUILDING_SOURCE_COVERAGE = {
     'EUBUCCO v0.1': lambda f: f['is_eubucco'],
     'Open Building 2.5D Temporal': lambda f: f['in_africa'] or f['in_south_asia'] or f['in_se_asia'] or f['in_latam_carib'],
     'Microsoft Building Footprints': lambda f: f['is_usa'] or f['is_canada'] or f['is_australia'] or f['is_europe'],
+    'GSI 3D Basic Map': lambda f: f['is_japan'],
 }
 
 _BUILDING_COMP_COVERAGE = {
@@ -622,6 +624,7 @@ def get_voxcity(rectangle_vertices, meshsize, building_source=None, land_cover_s
         "complement_building_footprints", "complement_height", "floor_height",
         "building_complementary_source", "building_complement_height",
         "building_complementary_path", "gba_clip", "gba_download_dir",
+        "gsi3d_path", "gsi3d_height_stat",
     }
     canopy_keys = {
         "min_canopy_height", "trunk_height_ratio", "static_tree_height",
@@ -886,6 +889,9 @@ def get_voxcity_CityGML(rectangle_vertices, land_cover_source, canopy_height_sou
             clip_gba = kwargs.get("gba_clip", False)
             gba_download_dir = kwargs.get("gba_download_dir")
             gdf_comp = load_gdf_from_gba(rectangle_vertices, download_dir=gba_download_dir, clip_to_rectangle=clip_gba, **_cache_kwargs)
+        elif building_complementary_source == 'GSI 3D Basic Map':
+            from .grids import _load_gsi3d_buildings
+            gdf_comp = _load_gsi3d_buildings(rectangle_vertices, kwargs)
         elif building_complementary_source == 'Local file':
             comp_path = kwargs.get("building_complementary_path")
             if comp_path is not None:

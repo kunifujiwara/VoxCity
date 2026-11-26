@@ -18,6 +18,7 @@ For guidance on choosing between these sources, see the
 | [EUBUCCO v0.1](https://eubucco.com/) | 27 EU countries and Switzerland (378 regions and 40,829 cities) | OpenStreetMap, government datasets / 2003-2021 (majority is after 2019) |
 | [UT-GLOBUS](https://zenodo.org/records/11156602) | Worldwide (more than 1200 cities or locales) | Prediction from building footprints, population, spaceborne nDSM / not provided |
 | [Overture Maps](https://overturemaps.org/) | Worldwide | OpenStreetMap, Esri Community Maps Program, Google Open Buildings, etc. / updated continuously |
+| [GSI 3D Basic Map](https://www.gsi.go.jp/kibanjoho/mapinfo3D.html) (3次元電子国土基本図) | Japan (nationwide by FY2028) | GSI footprints with roof and ground elevations from airborne LiDAR / photogrammetry point clouds. Sold per mesh sheet by the Japan Map Center; read from local files via `gsi3d_path` / from 2026 |
 
 ## Tree canopy height
 
